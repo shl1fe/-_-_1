@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Компьютерные игры - Статистика</title>
+</head>
+<body bgcolor="#FFFFFF" text="#000000">
+
+<!-- МЕНЮ -->
+<div align="center">
+    <p>
+        <a href="index.html"><b>Главная</b></a> |
+        <a href="game_detail.html"><b>Игра десятилетия</b></a> |
+        <a href="data_table.html"><b>Данные и статистика</b></a>
+    </p>
+</div>
+
+<hr>
+
+<h1 align="center">Статистика компьютерных игр</h1>
+
+<hr>
+
+<h2>Фильтры</h2>
+
+<form action="#" method="get">
+    <fieldset>
+        <legend><b>Отбор записей</b></legend>
+
+        <p>
+            <label for="f_name">Название содержит:</label>
+            <input type="text" id="f_name" name="f_name" size="25">
+            &nbsp;&nbsp;
+            <label for="f_dev">Разработчик:</label>
+            <input type="text" id="f_dev" name="f_dev" size="20">
+        </p>
+
+        <p>
+            <label for="f_genre">Жанр:</label>
+            <select id="f_genre" name="f_genre">
+                <option value="all" selected>Все жанры</option>
+                <option value="rpg">RPG / Action RPG</option>
+                <option value="action">Экшен</option>
+                <option value="adventure">Приключения</option>
+                <option value="shooter">Шутер</option>
+                <option value="strategy">Стратегия</option>
+                <option value="simulator">Симулятор</option>
+                <option value="sandbox">Песочница</option>
+                <option value="horror">Хоррор</option>
+                <option value="platformer">Платформер</option>
+                <option value="fighting">Файтинг</option>
+                <option value="mmo">MMO</option>
+            </select>
+            &nbsp;&nbsp;
+            <label for="f_platform">Платформа:</label>
+            <select id="f_platform" name="f_platform">
+                <option value="all" selected>Любая</option>
+                <option value="pc">PC</option>
+                <option value="ps">PlayStation</option>
+                <option value="xbox">Xbox</option>
+                <option value="switch">Nintendo</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="f_year_from">Год: от</label>
+            <input type="number" id="f_year_from" name="year_from" min="1980" max="2026" value="1984" size="6">
+            <label for="f_year_to">до</label>
+            <input type="number" id="f_year_to" name="year_to" min="1980" max="2026" value="2026" size="6">
+            &nbsp;&nbsp;
+            <label for="f_rating_from">Рейтинг: от</label>
+            <input type="number" id="f_rating_from" name="rating_from" min="0" max="10" step="0.1" value="0" size="5">
+            <label for="f_rating_to">до</label>
+            <input type="number" id="f_rating_to" name="rating_to" min="0" max="10" step="0.1" value="10" size="5">
+        </p>
+
+        <p>
+            <label for="f_sales">Продажи не менее (млн):</label>
+            <input type="range" id="f_sales" name="sales_min" min="0" max="300" step="5" value="0">
+            &nbsp;&nbsp;
+            <input type="checkbox" id="f_multi" name="multiplayer">
+            <label for="f_multi">Только с многопользовательским режимом</label>
+        </p>
+
+        <p>
+            <input type="submit" value="Применить фильтр">
+            <input type="reset" value="Сбросить фильтр">
+        </p>
+    </fieldset>
+</form>
+
+<hr>
+
+<h2>Сортировка</h2>
+
+<form action="#" method="get">
+    <fieldset>
+        <legend><b>Порядок вывода записей</b></legend>
+
+        <p>
+            <label for="s1">Первый уровень:</label>
+            <select id="s1" name="sort1">
+                <option value="none" selected>Нет</option>
+                <option value="name">Название</option>
+                <option value="genre">Жанр</option>
+                <option value="developer">Разработчик</option>
+                <option value="year">Год</option>
+                <option value="rating">Рейтинг</option>
+                <option value="sales">Продажи</option>
+            </select>
+            <input type="radio" id="s1a" name="order1" value="asc" checked>
+            <label for="s1a">по возрастанию</label>
+            <input type="radio" id="s1d" name="order1" value="desc">
+            <label for="s1d">по убыванию</label>
+        </p>
+
+        <p>
+            <label for="s2">Второй уровень:</label>
+            <select id="s2" name="sort2">
+                <option value="none" selected>Нет</option>
+                <option value="name">Название</option>
+                <option value="genre">Жанр</option>
+                <option value="year">Год</option>
+                <option value="rating">Рейтинг</option>
+                <option value="sales">Продажи</option>
+            </select>
+            <input type="radio" id="s2a" name="order2" value="asc" checked>
+            <label for="s2a">по возрастанию</label>
+            <input type="radio" id="s2d" name="order2" value="desc">
+            <label for="s2d">по убыванию</label>
+        </p>
+
+        <p>
+            <label for="s3">Третий уровень:</label>
+            <select id="s3" name="sort3">
+                <option value="none" selected>Нет</option>
+                <option value="name">Название</option>
+                <option value="year">Год</option>
+                <option value="rating">Рейтинг</option>
+                <option value="sales">Продажи</option>
+            </select>
+            <input type="radio" id="s3a" name="order3" value="asc" checked>
+            <label for="s3a">по возрастанию</label>
+            <input type="radio" id="s3d" name="order3" value="desc">
+            <label for="s3d">по убыванию</label>
+        </p>
+
+        <p>
+            <label for="limit">Записей на странице:</label>
+            <input type="number" id="limit" name="limit" min="5" max="55" step="5" value="50" size="5">
+        </p>
+
+        <p><input type="submit" value="Сортировать"></p>
+    </fieldset>
+</form>
+
+<hr>
+
+<!-- ТАБЛИЦА -->
+<a name="table"></a>
+<h2>Таблица игр</h2>
+
+<table border="1" cellpadding="6" cellspacing="0" width="100%" summary="База данных компьютерных игр">
+    <caption><b>Продажи и рейтинги популярных компьютерных игр</b></caption>
+    <thead>
+        <tr bgcolor="#FFFFFF">
+            <th>Название</th>
+            <th>Жанр</th>
+            <th>Разработчик</th>
+            <th>Год</th>
+            <th>Рейтинг</th>
+            <th>Продажи, млн</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+        <tr><td>Minecraft</td><td>Песочница</td><td>Mojang</td><td align="center">2011</td><td align="center">9.5</td><td align="right">300</td></tr>
+    </tbody>
+</table>
+
+<p><small>Примечание: у бесплатных игр в графе «Продажи» 0(они бесплатные).</small></p>
+
+<hr>
+
+<!-- ДОБАВЛЕНИЕ ЗАПИСИ -->
+<a name="add"></a>
+<h2>Добавить новую игру</h2>
+
+<form action="#" method="post">
+    <fieldset>
+        <legend><b>Новая запись</b></legend>
+
+        <p>
+            <label for="game_name">Название игры:</label><br>
+            <input type="text" id="game_name" name="game_name" size="45" required>
+        </p>
+
+        <p>
+            <label for="game_genre">Жанр:</label><br>
+            <select id="game_genre" name="game_genre">
+                <option value="rpg">RPG</option>
+                <option value="action">Экшен</option>
+                <option value="shooter">Шутер</option>
+                <option value="strategy">Стратегия</option>
+                <option value="adventure">Приключения</option>
+                <option value="simulator">Симулятор</option>
+                <option value="sandbox">Песочница</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="game_dev">Разработчик:</label><br>
+            <input type="text" id="game_dev" name="game_dev" size="35">
+        </p>
+
+        <p>
+            <label for="game_year">Год выпуска:</label>
+            <input type="number" id="game_year" name="game_year" min="1970" max="2026" value="2024" size="6">
+            &nbsp;&nbsp;
+            <label for="game_rating">Рейтинг:</label>
+            <input type="number" id="game_rating" name="game_rating" min="0" max="10" step="0.1" value="8.0" size="5">
+            &nbsp;&nbsp;
+            <label for="game_sales">Продажи, млн:</label>
+            <input type="number" id="game_sales" name="game_sales" min="0" step="0.1" value="1" size="6">
+        </p>
+
+        <p>
+            <label>Платформы:</label><br>
+            <input type="checkbox" id="p_pc" name="platform" value="pc" checked> <label for="p_pc">PC</label>
+            <input type="checkbox" id="p_ps" name="platform" value="ps"> <label for="p_ps">PlayStation</label>
+            <input type="checkbox" id="p_xb" name="platform" value="xbox"> <label for="p_xb">Xbox</label>
+            <input type="checkbox" id="p_sw" name="platform" value="switch"> <label for="p_sw">Nintendo</label>
+        </p>
+
+        <p>
+            <label for="game_desc">Краткое описание:</label><br>
+            <textarea id="game_desc" name="game_desc" rows="4" cols="60"></textarea>
+        </p>
+
+        <p>
+            <input type="submit" value="Добавить игру">
+            <input type="reset" value="Очистить форму">
+        </p>
+    </fieldset>
+</form>
+<!-- forms -->
+<a name="forms"></a>
+<h2>Настройка графика</h2>
+
+<form action="#" method="get">
+    <fieldset>
+        <legend><b>Параметры построения графика</b></legend>
+
+        <p>
+            <label for="chart_type">Тип графика:</label><br>
+            <select id="chart_type" name="chart_type">
+                <option value="bar" selected>Столбчатая диаграмма</option>
+                <option value="line">Линейный график</option>
+                <option value="pie">Круговая диаграмма</option>
+                <option value="scatter">Точечная диаграмма</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="axis_x">Значение по оси OX:</label><br>
+            <select id="axis_x" name="axis_x">
+                <option value="name">Название</option>
+                <option value="genre">Жанр</option>
+                <option value="developer">Разработчик</option>
+                <option value="year" selected>Год выпуска</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="axis_y">Значение по оси OY:</label><br>
+            <select id="axis_y" name="axis_y">
+                <option value="max">Максимальное значение</option>
+                <option value="min">Минимальное значение</option>
+                <option value="avg" selected>Среднее значение</option>
+                <option value="sum">Сумма</option>
+                <option value="count">Количество записей</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="series">Показатель:</label><br>
+            <select id="series" name="series">
+                <option value="sales" selected>Продажи, млн копий</option>
+                <option value="rating">Рейтинг</option>
+            </select>
+            &nbsp;&nbsp;
+            <input type="checkbox" id="legend" name="legend" checked>
+            <label for="legend">Показывать легенду</label>
+            &nbsp;&nbsp;
+            <input type="checkbox" id="grid" name="grid" checked>
+            <label for="grid">Сетка</label>
+        </p>
+
+        <p>
+            <input type="submit" value="Построить график">
+            <input type="reset" value="Сбросить">
+        </p>
+    </fieldset>
+</form>
+
+<hr>
+
+<h2>Справка</h2>
+
+<details>
+    <summary><b>Как пользоваться фильтрами?</b></summary>
+    <p>Укажите жанр, диапазон годов и минимальный рейтинг, затем нажмите «Применить фильтр». Кнопка «Сбросить фильтр» вернёт исходные значения.</p>
+</details>
+
+<details>
+    <summary><b>Как работает многоуровневая сортировка?</b></summary>
+    <ol>
+        <li>Сначала записи упорядочиваются по полю первого уровня.</li>
+        <li>При совпадении значений применяется второй уровень.</li>
+        <li>Если совпали и они — третий уровень.</li>
+    </ol>
+</details>
+
+<details>
+    <summary><b>Откуда взяты данные?</b></summary>
+    <p>Данные о продажах приведены по открытым публикациям издателей и являются приблизительными.</p>
+</details>
+
+</body>
+</html>
